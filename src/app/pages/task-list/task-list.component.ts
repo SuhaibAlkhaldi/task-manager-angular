@@ -46,13 +46,14 @@ ngOnInit() {
   this.spinner.show();
 
   try {
+    this.spinner.show()
     const res = this.input.getTasks(); 
     
     setTimeout(() => {
       this.allTasks = res;
       this.taskDetails = res;
       this.spinner.hide();
-    }, 500);
+    }, 1000);
 
   } catch (err) {
     this.spinner.hide();

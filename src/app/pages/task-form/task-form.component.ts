@@ -53,9 +53,12 @@ onSubmit(): void {
 
     this.input.saveTask(this.taskDetails);
 
-  this.toastr.success(this.langService.labels.saveSuccess);
-  
-  this.router.navigate(['/task-list'])
+    this.spinner.hide();
+  setTimeout(() => {
+    this.spinner.hide();
+    this.toastr.success(this.langService.labels.saveSuccess);
+    this.router.navigate(['/task-list']);
+  }, 1000);
 
   } catch (err) {
 

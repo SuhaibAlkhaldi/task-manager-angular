@@ -1,1 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Force visibility if the library is struggling with Z-index */
+ngx-spinner > div {
+  z-index: 99999 !important;
+  display: block !important;
+}
