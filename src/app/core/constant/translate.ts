@@ -21,7 +21,9 @@ export const TRANSLATIONS = {
     statusPlaceholder: 'Select Status',
     priorityPlaceholder: 'Select Priority'  ,
     noTasks: 'No tasks found. Get started by adding one!',      
-    deleteConfirm: 'Are you sure you want to delete this task?'
+    deleteConfirm: 'Are you sure you want to delete this task?',
+    saveSuccess: 'Task saved successfully!',
+    deleteSuccess: 'Task deleted successfully!',
   },
   ar: {
     title: 'إدارة المهام',
@@ -45,6 +47,8 @@ export const TRANSLATIONS = {
     statusPlaceholder: 'اختر الحالة',
     priorityPlaceholder: 'اختر الأهمية',
     noTasks: 'لم يتم العثور على مهام. ابدأ بإضافة واحدة!',
-    deleteConfirm: 'هل أنت متأكد أنك تريد حذف هذه المهمة؟'
+    deleteConfirm: 'هل أنت متأكد أنك تريد حذف هذه المهمة؟',
+    saveSuccess: 'تم حفظ المهمة بنجاح!',
+    deleteSuccess: 'تم حذف المهمة بنجاح!',
   }
 };

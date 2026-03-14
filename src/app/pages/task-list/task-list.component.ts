@@ -60,25 +60,13 @@ ngOnInit() {
   }
 }
 onDelete(id: number | undefined): void {
-  if (id) {
-    const isConfirmed = confirm("Are you sure you want to delete this task?");
-    
-    if (isConfirmed) {
-      try {
-        this.spinner.show(); 
-        
-        this.input.deleteTask(id);
-        
-        this.taskDetails = this.taskDetails.filter(t => t.id !== id);
-        
-        this.spinner.hide();
-        this.toastr.success('Task deleted successfully');
-        
-      } catch (err) {
-        this.spinner.hide();
-        this.toastr.error('Could not delete the task');
-      }
-    }
+  if (id === undefined) return;
+  const confirmMsg = this.langService.labels.deleteConfirm;
+
+  if (confirm(confirmMsg)) {
+    this.input.deleteTask(id);
+    const successMsg = this.langService.labels.deleteSuccess;
+    this.toastr.success(successMsg);
   }
 }
 
