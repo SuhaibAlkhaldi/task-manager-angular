@@ -1,1 +1,89 @@
-<p>task-list works!</p>
+<div class="page-wrapper">
+  <div class="top-bar">
+    <button class="btn-lang" (click)="langService.toggleLanguage()">
+      {{ langService.currentLang === 'en' ? 'العربية' : 'English' }}
+    </button>
+  </div>
+
+  <div class="list-header">
+    <h1 class="page-title">{{ langService.labels.title }}</h1>
+    <div class="header-actions">
+      <input 
+        type="text" 
+        class="search-input" 
+        [placeholder]="langService.labels.search" 
+        (input)="onFilterChange($event, 'text')">
+
+      <select class="filter-select" (change)="onFilterChange($event, 'status')">
+        <option value="">{{ langService.labels.statusFilter }}</option>
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <select class="filter-select" (change)="onFilterChange($event, 'priority')">
+        <option value="">{{ langService.labels.priorityFilter }}</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <button class="btn-main" (click)="goToAdd()">
+        {{ langService.labels.addTask }}
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="native-table">
+      <thead>
+        <tr>
+          <th>{{ langService.labels.tableTitle }}</th>
+          <th>{{ langService.labels.tableDesc }}</th>
+          <th>{{ langService.labels.tableStatus }}</th>
+          <th>{{ langService.labels.tablePriority }}</th>
+          <th>{{ langService.labels.tableDate }}</th>
+          <th>{{ langService.labels.tableCreated }}</th>
+          <th class="text-center">{{ langService.labels.tableActions }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of taskDetails | slice: (currentPage-1)*pageSize : currentPage*pageSize">
+          <td class="font-bold">{{ item.title }}</td>
+          <td class="text-muted">{{ item.description }}</td>
+          <td><span class="status-indicator">{{ item.status }}</span></td>
+          <td>
+            <span class="priority-badge" [attr.data-priority]="item.priority">
+              {{ item.priority }}
+            </span>
+          </td>
+          <td>{{ item.dueDate }}</td>
+          <td>{{ item.createdAt | date:'short' }}</td>
+          <td class="action-cell">
+            <button class="link-update" (click)="goToUpdate(item.id)">
+              {{ langService.labels.btnUpdate }}
+            </button>
+            <button class="link-delete" (click)="onDelete(item.id)">
+              {{ langService.labels.btnDelete }}
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="taskDetails.length === 0">
+          <td colspan="7" class="empty-msg">{{ langService.labels.noTasks }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination-footer">
+    <button class="page-nav" [disabled]="currentPage === 1" (click)="currentPage = currentPage - 1">
+      &larr; {{ langService.currentLang === 'en' ? 'Previous' : 'السابق' }}
+    </button>
+    <span class="page-indicator">
+      {{ langService.currentLang === 'en' ? 'Page' : 'صفحة' }} {{ currentPage }}
+    </span>
+    <button class="page-nav" [disabled]="currentPage * pageSize >= taskDetails.length" (click)="currentPage = currentPage + 1">
+      {{ langService.currentLang === 'en' ? 'Next' : 'التالي' }} &rarr;
+    </button>
+  </div>
+</div>

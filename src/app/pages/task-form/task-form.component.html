@@ -1,1 +1,69 @@
-<p>task-form works!</p>
+<div class="form-wrapper">
+  <div class="top-bar">
+    <button type="button" class="btn-lang" (click)="langService.toggleLanguage()">
+      {{ langService.currentLang === 'en' ? 'العربية' : 'English' }}
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>
+        {{ isEditMode ? langService.labels.formHeadingEdit : langService.labels.formHeadingAdd }}
+      </h2>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="task-form">
+      <div class="form-control">
+        <label>{{ langService.labels.tableTitle }}</label>
+        <input type="text" name="title" [(ngModel)]="taskDetails.title" [placeholder]="langService.labels.tableTitle" required>
+      </div>
+
+      <div class="form-control">
+        <label>{{ langService.labels.tableDesc }}</label>
+        <textarea name="description" [(ngModel)]="taskDetails.description" rows="4" [placeholder]="langService.labels.tableDesc"></textarea>
+      </div>
+
+      <div class="form-grid">
+  <div class="form-control">
+    <label>{{ langService.labels.tableStatus }}</label>
+    <select name="status" [(ngModel)]="taskDetails.status" required>
+      <option [value]="undefined" disabled selected>
+        {{ langService.labels.statusPlaceholder }}
+      </option>
+      
+      <option value="To Do">To Do</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </div>
+
+  <div class="form-control">
+    <label>{{ langService.labels.tablePriority }}</label>
+    <select name="priority" [(ngModel)]="taskDetails.priority" required>
+      <option [value]="undefined" disabled selected>
+        {{ langService.labels.priorityPlaceholder }}
+      </option>
+      
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+</div>
+
+      <div class="form-control">
+        <label>{{ langService.labels.tableDate }}</label>
+        <input type="date" name="dueDate" [(ngModel)]="taskDetails.dueDate">
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn-secondary" (click)="cancel()">
+          {{ langService.labels.btnCancel }}
+        </button>
+        <button type="submit" class="btn-primary">
+          {{ isEditMode ? langService.labels.btnUpdate : langService.labels.btnSave }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
